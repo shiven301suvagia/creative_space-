@@ -1,0 +1,118 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: var(--bg);
+}
+[data-theme="night"] { color-scheme: dark; }
+
+html, body { min-height: 100%; }
+
+/* The wall: a flat colour with a quiet lime-wash plaster texture on top (see --plaster in tokens.css). */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-3);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: var(--plaster);
+  background-size: 25rem 25rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body > main { min-height: 60vh; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 var(--sp-3);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(var(--fs-5), 4.2vw, var(--fs-7)); font-weight: 800; line-height: var(--lh-tight); letter-spacing: var(--track-display); }
+h2 { font-size: clamp(var(--fs-4), 2.6vw, var(--fs-6)); letter-spacing: -0.03em; }
+h3 { font-size: var(--fs-4); }
+h4 { font-size: var(--fs-3); }
+
+p { margin: 0 0 var(--sp-3); }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--text);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+figure { margin: 0; }
+
+button { font: inherit; color: inherit; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.95em;
+  background: var(--surface-2);
+  color: var(--text);
+  padding: 0.05em 0.35em;
+  border-radius: var(--radius-1);
+  border: 1px solid var(--border);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-1);
+}
+
+/* Suppress default focus ring when :focus-visible isn't supported */
+:focus:not(:focus-visible) { outline: none; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--sp-4);
+  z-index: calc(var(--z-nav) + 1);
+  background: var(--ink);
+  color: var(--paper-3);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius-2);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform var(--dur-2) var(--ease);
+}
+.skip-link:focus-visible {
+  transform: translateY(calc(100px + var(--sp-2)));
+  color: var(--paper-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skip-link { transition: none; }
+}

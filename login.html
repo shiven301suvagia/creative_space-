@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://*.onrender.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="theme-color" content="#F6F5F0">
+  <title>Login or sign up — Creative Space</title>
+  <meta name="description" content="Log in or create a Creative Space account.">
+  <link rel="canonical" href="https://creative-space.example/login.html">
+  <meta property="og:site_name" content="Creative Space">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Login or sign up — Creative Space">
+  <meta property="og:description" content="Log in or create a Creative Space account.">
+  <meta property="og:url" content="https://creative-space.example/login.html">
+  <meta property="og:image" content="https://creative-space.example/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Creative Space: an open wall for visual artists">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="js/theme-boot.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" id="siteNav" aria-label="Primary" data-nav-state="guest">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="index.html" aria-label="Creative Space home">
+          <svg class="site-nav__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="14" cy="14" r="4" fill="currentColor"/>
+          </svg>
+          <span>Creative Space</span>
+        </a>
+        <button class="site-nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <ul class="site-nav__menu" id="navMenu">
+          <li><a class="site-nav__link" data-nav-link href="discover.html">Discover</a></li>
+          <li><a class="site-nav__link" data-nav-link href="saved.html">Saved</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="upload.html">Upload</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="dashboard.html">Dashboard</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="profile.html">Profile</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="settings.html">Settings</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="admin/index.html">Admin</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link" data-nav-link href="login.html">Login</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link site-nav__link--cta" data-nav-link href="login.html#signup">Sign up</a></li>
+          <li class="site-nav__menu--member"><button class="site-nav__link site-nav__link--logout" id="navLogout" type="button" data-nav-link>Logout</button></li>
+        </ul>
+        <div class="site-nav__theme" id="themeToggleWrap">
+          <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+            <svg class="theme-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="theme-btn__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+              <path class="theme-btn__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="auth" aria-labelledby="authTitle">
+      <div class="auth__panel">
+        <h1 id="authTitle" data-title-login="Log in" data-title-signup="Create your account">Log in</h1>
+        <p class="auth__lede" id="authLede" data-lede-login="Pick up where you left off." data-lede-signup="Free, and it takes a minute. Then upload your first piece.">Pick up where you left off.</p>
+
+        <div class="auth__tabs" id="authTabs" role="tablist" aria-label="Log in or sign up">
+          <button type="button" role="tab" id="tabLogin" aria-controls="panelLogin" aria-selected="true" class="auth__tab" data-auth-tab="login">Log in</button>
+          <button type="button" role="tab" id="tabSignup" aria-controls="panelSignup" aria-selected="false" tabindex="-1" class="auth__tab" data-auth-tab="signup">Sign up</button>
+        </div>
+
+        <div class="form-error" id="formError" role="alert" aria-live="assertive" hidden></div>
+
+        <div id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+          <form id="loginForm" class="form" method="post" action="#" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" required>
+              <p class="field__error" data-error-for="loginEmail" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="8" required>
+              <p class="field__error" data-error-for="loginPassword" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary" type="submit" id="loginSubmit">Log in</button>
+            <p class="form__hint">Trying the demo? Use <code>maya@example.com</code> and <code>Maya1234</code>.</p>
+          </form>
+        </div>
+
+        <div id="panelSignup" role="tabpanel" aria-labelledby="tabSignup" hidden>
+          <form id="signupForm" class="form" method="post" action="#" novalidate>
+            <div class="field">
+              <label for="signupName">Name</label>
+              <input id="signupName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="60">
+              <p class="field__error" data-error-for="signupName" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email</label>
+              <input id="signupEmail" name="email" type="email" autocomplete="email" required>
+              <p class="field__error" data-error-for="signupEmail" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="signupPassword">Password</label>
+              <input id="signupPassword" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signupPasswordHelp">
+              <p class="field__hint" id="signupPasswordHelp">At least 8 characters, one capital letter and one number.</p>
+              <p class="field__error" data-error-for="signupPassword" aria-live="polite"></p>
+            </div>
+            <div class="field field--check">
+              <label class="check" for="signupConsent">
+                <input id="signupConsent" name="consent" type="checkbox" required>
+                <span>I am 18 or older, and I agree to the <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+              </label>
+              <p class="field__error" data-error-for="signupConsent" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary" type="submit" id="signupSubmit">Create account</button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="auth__art" aria-hidden="true">
+        <div class="auth__frame">
+          <img src="assets/artworks/harbour-at-dusk.svg" alt="" width="320" height="400">
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <p class="site-footer__brand">Creative Space</p>
+        <p>A studio wall for visual artists.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Explore</h2>
+        <ul>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="saved.html">Saved</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="login.html#signup">Sign up</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Studio</h2>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="upload.html">Upload</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__col--legal">
+        <h2 class="site-footer__head">Legal</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="guidelines.html">Guidelines</a></li>
+          <li><a href="copyright.html">Copyright</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">© <span data-year></span> Creative Space. Made by artists, for artists.</p>
+    <p class="site-footer__theme" id="footerTheme" aria-hidden="true"></p>
+  </footer>
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/engage.js" defer></script>
+  <script src="js/viewer.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pages/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* Creative Space v4 — motion.
+   Rules: every movement answers an action or marks one arrival. Nothing loops. UI stays under 300ms,
+   except the theme reveal, which is rare and deliberate. Reduced motion switches all of it off (tokens.css). */
+
+/* ---------- Page transitions (same-origin navigation) ---------- */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: cs-page-out var(--dur-page-out) var(--ease-out) both; }
+::view-transition-new(root) { animation: cs-page-in var(--dur-page-in) var(--ease-out) both; }
+@keyframes cs-page-out { to { opacity: 0; } }
+@keyframes cs-page-in  { from { opacity: 0; transform: translateY(12px); } }
+
+/* The header is identical on every page, so it stays put while the page beneath it changes. */
+::view-transition-group(site-header) { animation-duration: 0s; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* ---------- Theme reveal: the new theme grows out of the button as a circle ---------- */
+:root.theme-vt .site-header { view-transition-name: none; }
+:root.theme-vt::view-transition-old(root),
+:root.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.theme-vt::view-transition-old(root) { z-index: 1; }
+:root.theme-vt::view-transition-new(root) { z-index: 2; }
+
+/* ---------- Loading line: only appears if a page takes longer than ~150ms ---------- */
+.page-loader {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: var(--z-loader);
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+.page-loader.is-loading {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition: transform 6s cubic-bezier(0.1, 0.6, 0.2, 1), opacity var(--dur-1) var(--ease-out);
+}
+
+/* ---------- Cursor: a glossy red ring with a matte body ----------
+   Mouse only. The real pointer is hidden only after the ring has proven it is working (html.has-ring),
+   so a script failure can never leave anyone without a pointer. Text fields keep the normal I-beam. */
+.ring, .ring-dot {
+  position: fixed; left: 0; top: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-loader) + 50);
+  opacity: 0;
+  will-change: transform;
+}
+.ring.is-on, .ring-dot.is-on { opacity: 1; }
+.ring {
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.ring__body {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  /* matte body: a soft red wash, with a darker lower edge so it feels like a lacquered bead */
+  background: radial-gradient(circle at 50% 50%, rgba(224, 52, 36, 0.10) 0, rgba(224, 52, 36, 0.16) 100%);
+  box-shadow:
+    inset 0 0 0 2.5px #D6361F,                       /* the ring itself */
+    inset 0 -3px 5px rgba(120, 12, 4, 0.45),         /* shade at the bottom of the ring */
+    inset 0 3px 4px rgba(255, 190, 175, 0.55),       /* light catching the top of the ring */
+    0 4px 12px rgba(214, 54, 31, 0.28);              /* soft glow on the wall */
+  transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+/* the shine: one small bright highlight, off-centre, like light on glossy paint */
+.ring__body::after {
+  content: "";
+  position: absolute; top: 5px; left: 9px;
+  width: 11px; height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0));
+  transform: rotate(-28deg);
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.ring-dot {
+  width: 6px; height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #D6361F;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);   /* keeps the dot visible on red and on dark */
+  transition: opacity var(--dur-2) var(--ease-out), scale var(--dur-1) var(--ease-out);
+}
+
+/* states */
+.ring.is-link .ring__body { transform: scale(1.55); background-color: rgba(224, 52, 36, 0.16); }
+.ring.is-link .ring__body::after { opacity: 0.7; }
+.ring.is-down .ring__body { transform: scale(0.7); background: radial-gradient(circle, rgba(224, 52, 36, 0.55), rgba(214, 54, 31, 0.75)); }
+.ring.is-link.is-down .ring__body { transform: scale(1.2); }
+.ring.is-drag .ring__body { transform: scale(1.9); }
+.ring.is-text .ring__body { transform: scale(0.35); }
+.ring-dot.is-link, .ring-dot.is-text { scale: 0.4; }
+
+/* the label shown over draggable prints */
+.ring__label {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font: 600 11px/1 var(--font-body);
+  letter-spacing: 0.02em;
+  color: #fff;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--dur-1) var(--ease-out), transform var(--dur-2) var(--ease-out);
+}
+.ring.is-drag .ring__label { opacity: 1; transform: none; }
+.ring.is-drag .ring__body::after { opacity: 0; }
+
+/* Hide the real pointer only while the ring is live. Text fields and disabled controls keep theirs. */
+html.has-ring, html.has-ring * { cursor: none !important; }
+html.has-ring input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html.has-ring textarea,
+html.has-ring [contenteditable="true"] { cursor: text !important; }
+html.has-ring :disabled, html.has-ring [aria-disabled="true"] { cursor: not-allowed !important; }

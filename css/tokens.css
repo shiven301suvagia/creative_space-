@@ -1,0 +1,162 @@
+/* Creative Space v4 — design tokens.
+   Direction: a gallery. Neutral walls, the artists' work provides all the colour.
+   Light = white cube. Dark = the dark room. Both walls carry a quiet lime-wash plaster texture. */
+:root {
+  /* Wall + ink */
+  --wall: #F6F5F0;
+  --wall-2: #ECEAE3;
+  --wall-3: #FFFFFF;
+  --ink: #15161A;
+  --ink-soft: #3B3C42;
+  --ink-mute: #5E5E58;
+  --line: #D8D6CD;
+
+  /* One signal colour, used sparingly: likes, focus, the active nav mark. Never as a fill for big areas. */
+  --signal: #D6361F;
+  --signal-ink: #FFFFFF;
+  --focus: #1D3FD8;
+  --danger: #B3261E;
+  --success: #1E6B3C;
+
+  /* Semantic names the rest of the site already uses */
+  --bg: var(--wall);
+  --surface: var(--wall-3);
+  --surface-2: var(--wall-2);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --text-mute: var(--ink-mute);
+  --border: var(--line);
+  --accent: var(--signal);
+  --accent-2: var(--ink);
+  --paper: var(--wall);
+  --paper-2: var(--wall-2);
+  --paper-3: var(--wall-3);
+  --stamp: var(--signal);
+  --chalk: var(--ink-mute);
+  --ink-fade: rgba(21, 22, 26, 0.08);
+
+  /* Plaster wall: slow clouds plus fine grain. Pure CSS, no image files. */
+  --plaster: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cfilter id=%27n%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.012%27 numOctaves=%273%27 seed=%277%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.11 -0.044%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E'), url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cfilter id=%27n%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 seed=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.14 -0.058%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E');
+
+  /* Shadows: soft and layered, like a framed print hung a few centimetres off the wall */
+  --shadow-1: 0 1px 2px rgba(21, 22, 26, 0.06), 0 2px 8px rgba(21, 22, 26, 0.05);
+  --shadow-2: 0 2px 4px rgba(21, 22, 26, 0.06), 0 10px 28px rgba(21, 22, 26, 0.10);
+  --shadow-pin: 0 3px 6px rgba(21, 22, 26, 0.08), 0 18px 40px rgba(21, 22, 26, 0.16);
+
+  /* Type: one loud face for headlines, one quiet face for everything else */
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-1: 0.8125rem;
+  --fs-2: 0.9375rem;
+  --fs-3: 1.0625rem;
+  --fs-4: 1.3125rem;
+  --fs-5: 1.75rem;
+  --fs-6: clamp(2rem, 3.2vw, 2.75rem);
+  --fs-7: clamp(2.5rem, 6vw, 4.75rem);
+  --fs-8: clamp(3.25rem, 9.5vw, 8.25rem);
+  --lh-tight: 1.02;
+  --lh-snug: 1.2;
+  --lh-body: 1.6;
+  --track-display: -0.035em;
+
+  /* Space */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 7rem;
+
+  /* Radii: a print is square, controls are lightly rounded. Two values only. */
+  --radius-1: 2px;
+  --radius-2: 10px;
+  --radius-pill: 999px;
+
+  /* Motion (Emil Kowalski): strong custom curves, never ease-in, UI stays under 300ms */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-1: 140ms;
+  --dur-2: 200ms;
+  --dur-3: 300ms;
+  --dur-page-out: 180ms;
+  --dur-page-in: 320ms;
+  --dur-theme: 640ms;
+
+  /* Layout */
+  --maxw: 1240px;
+  --maxw-narrow: 720px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Z-index */
+  --z-base: 0;
+  --z-nav: 100;
+  --z-toast: 200;
+  --z-modal: 300;
+  --z-loader: 400;
+}
+
+[data-theme="night"] {
+  --wall: #0A0B0E;
+  --wall-2: #14151A;
+  --wall-3: #191A20;
+  --ink: #ECEBE6;
+  --ink-soft: #C4C3BC;
+  --ink-mute: #9A9A93;
+  --line: #2A2B32;
+
+  --signal: #FF5A43;
+  --signal-ink: #0A0B0E;
+  --focus: #8FA2FF;
+  --danger: #FF8A80;
+  --success: #6FCF97;
+  --ink-fade: rgba(236, 235, 230, 0.08);
+
+  --plaster: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cfilter id=%27n%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.012%27 numOctaves=%273%27 seed=%277%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.11 -0.044%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E'), url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27400%27%3E%3Cfilter id=%27n%27 x=%270%27 y=%270%27 width=%27100%25%27 height=%27100%25%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 seed=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.14 -0.058%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E');
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 30px rgba(0, 0, 0, 0.55);
+  --shadow-pin: 0 3px 6px rgba(0, 0, 0, 0.5), 0 22px 48px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-page-out: 0ms;
+    --dur-page-in: 0ms;
+    --dur-theme: 0ms;
+  }
+}
+
+/* ---------- Screen-size layers ----------
+   Everything is sized in rem, so raising the root size scales the whole site together (type, spacing, buttons).
+   Large screens (desktop monitors, TVs) get a wider page and a bigger root size.
+   Very small phones get tighter side spacing and smaller headlines. */
+@media (min-width: 1700px) {
+  html { font-size: 112.5%; }
+  :root { --maxw: 1560px; }
+}
+@media (min-width: 2400px) {
+  html { font-size: 150%; }
+  :root { --maxw: 1900px; }
+}
+@media (min-width: 3200px) {
+  html { font-size: 200%; }
+  :root { --maxw: 2480px; }
+}
+@media (max-width: 360px) {
+  :root {
+    --gutter: 1rem;
+    --fs-6: 1.75rem;
+    --fs-7: 2.1rem;
+    --fs-8: 2.75rem;
+  }
+}
+@media (max-width: 360px) {
+  .site-nav__brand { white-space: nowrap; font-size: 1.05rem; gap: 0.5rem; }
+}

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /upload.html
+Disallow: /my-artwork.html
+Disallow: /profile.html
+Disallow: /settings.html
+Disallow: /saved.html
+
+Sitemap: https://creative-space.example/sitemap.xml

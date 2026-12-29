@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://*.onrender.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F6F5F0">
+  <title>Upload artwork — Creative Space</title>
+  <meta name="description" content="Hang a new piece on your studio wall.">
+  <script src="js/theme-boot.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="upload">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" id="siteNav" aria-label="Primary" data-nav-state="member">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="index.html" aria-label="Creative Space home">
+          <svg class="site-nav__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="14" cy="14" r="4" fill="currentColor"/>
+          </svg>
+          <span>Creative Space</span>
+        </a>
+        <button class="site-nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <ul class="site-nav__menu" id="navMenu">
+          <li><a class="site-nav__link" data-nav-link href="discover.html">Discover</a></li>
+          <li><a class="site-nav__link" data-nav-link href="saved.html">Saved</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="upload.html">Upload</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="dashboard.html">Dashboard</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="profile.html">Profile</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="settings.html">Settings</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="admin/index.html">Admin</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link" data-nav-link href="login.html">Login</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link site-nav__link--cta" data-nav-link href="login.html#signup">Sign up</a></li>
+          <li class="site-nav__menu--member"><button class="site-nav__link site-nav__link--logout" id="navLogout" type="button" data-nav-link>Logout</button></li>
+        </ul>
+        <div class="site-nav__theme" id="themeToggleWrap">
+          <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+            <svg class="theme-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="theme-btn__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+              <path class="theme-btn__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="upload" aria-labelledby="uploadTitle">
+      <header class="upload__head">
+        <h1 id="uploadTitle">Upload artwork</h1>
+        <p class="upload__lede">JPG, PNG or WebP, up to 25 MB.</p>
+      </header>
+
+      <div class="form-error" id="uploadError" role="alert" aria-live="assertive" hidden></div>
+
+      <form id="uploadForm" class="form upload__form" enctype="multipart/form-data" method="post" action="#" novalidate>
+        <div class="upload__layout">
+          <div class="field drop-zone" id="dropZone" data-drop-zone>
+            <input class="sr-only" id="imageInput" name="image" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="fileMeta">
+            <label class="drop-zone__frame" for="imageInput">
+              <img id="preview" alt="Preview of your artwork" width="800" height="1000" draggable="false" hidden>
+              <span class="drop-zone__prompt" id="dropPrompt">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                <strong>Choose an image</strong>
+                <span>or drop it here</span>
+              </span>
+            </label>
+            <p class="drop-zone__meta" id="fileMeta" aria-live="polite">No image chosen yet.</p>
+            <p class="field__error" data-error-for="imageInput" aria-live="polite"></p>
+          </div>
+
+          <div class="upload__fields">
+            <div class="field">
+              <label for="uploadTitleInput">Title</label>
+              <input id="uploadTitleInput" name="title" type="text" required minlength="1" maxlength="120" autocomplete="off">
+              <p class="field__error" data-error-for="uploadTitleInput" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="uploadCategory">Category</label>
+              <select id="uploadCategory" name="category" required>
+                <option value="">Choose a category</option>
+                <option value="painting">Painting</option>
+                <option value="illustration">Illustration</option>
+                <option value="photography">Photography</option>
+                <option value="printmaking">Printmaking</option>
+                <option value="digital">Digital</option>
+                <option value="sketch">Sketch</option>
+                <option value="mixed">Mixed media</option>
+              </select>
+              <p class="field__error" data-error-for="uploadCategory" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="uploadDescription">Description <span class="field__optional">(optional)</span></label>
+              <textarea id="uploadDescription" name="description" rows="5" maxlength="1000" aria-describedby="descCount"></textarea>
+              <p class="field__hint" id="descCount">0 of 1000 characters</p>
+              <p class="field__error" data-error-for="uploadDescription" aria-live="polite"></p>
+            </div>
+
+            <div class="field field--check">
+              <label class="check" for="rightsInput">
+                <input id="rightsInput" name="rights" type="checkbox" required>
+                <span>I made this work, or I have permission to share it. If AI tools helped, I have said so in the description. <a href="guidelines.html" target="_blank" rel="noopener">Community guidelines</a></span>
+              </label>
+              <p class="field__error" data-error-for="rightsInput" aria-live="polite"></p>
+            </div>
+
+            <div class="upload__submit">
+              <button class="btn btn--primary" type="submit" id="uploadSubmit">Upload artwork</button>
+              <progress id="uploadProgress" max="100" value="0" hidden aria-label="Upload progress"></progress>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <p class="site-footer__brand">Creative Space</p>
+        <p>A studio wall for visual artists.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Explore</h2>
+        <ul>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="saved.html">Saved</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="login.html#signup">Sign up</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Studio</h2>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="upload.html">Upload</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__col--legal">
+        <h2 class="site-footer__head">Legal</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="guidelines.html">Guidelines</a></li>
+          <li><a href="copyright.html">Copyright</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">© <span data-year></span> Creative Space. Made by artists, for artists.</p>
+    <p class="site-footer__theme" id="footerTheme" aria-hidden="true"></p>
+  </footer>
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/engage.js" defer></script>
+  <script src="js/viewer.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pages/upload.js" defer></script>
+</body>
+</html>

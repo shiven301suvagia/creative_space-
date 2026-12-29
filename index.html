@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://*.onrender.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="theme-color" content="#F6F5F0">
+  <title>Creative Space — An open wall for visual artists</title>
+  <meta name="description" content="An open wall where visual artists share artwork, discover each other and connect. Newest first, no hidden algorithm.">
+  <link rel="canonical" href="https://creative-space.example/index.html">
+  <meta property="og:site_name" content="Creative Space">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Creative Space — An open wall for visual artists">
+  <meta property="og:description" content="An open wall where visual artists share artwork, discover each other and connect. Newest first, no hidden algorithm.">
+  <meta property="og:url" content="https://creative-space.example/index.html">
+  <meta property="og:image" content="https://creative-space.example/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Creative Space: an open wall for visual artists">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="js/theme-boot.js"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body data-page="landing">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" id="siteNav" aria-label="Primary" data-nav-state="guest">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="index.html" aria-label="Creative Space home">
+          <svg class="site-nav__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="14" cy="14" r="4" fill="currentColor"/>
+          </svg>
+          <span>Creative Space</span>
+        </a>
+        <button class="site-nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <ul class="site-nav__menu" id="navMenu">
+          <li><a class="site-nav__link" data-nav-link href="discover.html">Discover</a></li>
+          <li><a class="site-nav__link" data-nav-link href="saved.html">Saved</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="upload.html">Upload</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="dashboard.html">Dashboard</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="profile.html">Profile</a></li>
+          <li class="site-nav__menu--member"><a class="site-nav__link" data-nav-link href="settings.html">Settings</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="admin/index.html">Admin</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link" data-nav-link href="login.html">Login</a></li>
+          <li class="site-nav__menu--guest"><a class="site-nav__link site-nav__link--cta" data-nav-link href="login.html#signup">Sign up</a></li>
+          <li class="site-nav__menu--member"><button class="site-nav__link site-nav__link--logout" id="navLogout" type="button" data-nav-link>Logout</button></li>
+        </ul>
+        <div class="site-nav__theme" id="themeToggleWrap">
+          <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+            <svg class="theme-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="theme-btn__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+              <path class="theme-btn__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <h1 id="heroTitle" class="hero__title"><span>Pin your work.</span> <span>Find your people.</span></h1>
+        <p class="hero__lede">An open wall for visual artists. Upload your art, see everyone else’s, and meet the people behind it. No algorithm decides who gets seen.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="login.html#signup">Join Creative Space</a>
+          <a class="btn btn--ghost" href="discover.html">Browse the wall</a>
+        </div>
+      </div>
+      <div class="hero__wallwrap">
+        <div class="wall" id="wall" data-pinboard role="group" aria-label="A wall of sample artwork. Drag a print to move it.">
+          <article class="pinboard__print" data-draggable data-artwork-id="wall-1" tabindex="0" data-kbd-drag aria-roledescription="draggable print">
+            <button type="button" class="pinboard__handle" aria-label="Move this print. Use arrow keys."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+            <figure><img src="assets/artworks/harbour-at-dusk.svg" alt="Harbour at dusk: small boats on dark water under a pink and orange sky" width="320" height="400" draggable="false"></figure>
+          </article>
+          <article class="pinboard__print" data-draggable data-artwork-id="wall-2" tabindex="0" data-kbd-drag aria-roledescription="draggable print">
+            <button type="button" class="pinboard__handle" aria-label="Move this print. Use arrow keys."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+            <figure><img src="assets/artworks/paper-bloom.svg" alt="Paper bloom: a layered pink paper flower on a cream ground" width="320" height="400" draggable="false"></figure>
+          </article>
+          <article class="pinboard__print" data-draggable data-artwork-id="wall-3" tabindex="0" data-kbd-drag aria-roledescription="draggable print">
+            <button type="button" class="pinboard__handle" aria-label="Move this print. Use arrow keys."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+            <figure><img src="assets/artworks/ink-field.svg" alt="Ink field: black ink strokes rising from the bottom of the page, with a red sun" width="320" height="400" draggable="false"></figure>
+          </article>
+          <article class="pinboard__print" data-draggable data-artwork-id="wall-4" tabindex="0" data-kbd-drag aria-roledescription="draggable print">
+            <button type="button" class="pinboard__handle" aria-label="Move this print. Use arrow keys."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+            <figure><img src="assets/artworks/studio-cat.svg" alt="Studio cat: a black geometric cat against a gold and orange ground" width="320" height="400" draggable="false"></figure>
+          </article>
+          <article class="pinboard__print" data-draggable data-artwork-id="wall-5" tabindex="0" data-kbd-drag aria-roledescription="draggable print">
+            <button type="button" class="pinboard__handle" aria-label="Move this print. Use arrow keys."><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button>
+            <figure><img src="assets/artworks/quiet-grid.svg" alt="Quiet grid: red, blue and yellow blocks divided by black lines" width="320" height="400" draggable="false"></figure>
+          </article>
+        </div>
+        <p class="hero__hint">Drag a print to move it.</p>
+      </div>
+    </section>
+
+    <section class="rules" aria-labelledby="rulesTitle">
+      <h2 id="rulesTitle">No algorithm, in practice</h2>
+      <dl class="rules__list">
+        <div><dt>Newest first</dt><dd>Everything shows up in the order it was posted. Nothing is ranked, boosted or hidden.</dd></div>
+        <div><dt>You choose who to follow</dt><dd>Follow the artists whose work you want to keep up with. You decide, not us.</dd></div>
+        <div><dt>Likes and notes are for people</dt><dd>They tell an artist their work landed. They don’t change who else gets to see it.</dd></div>
+      </dl>
+    </section>
+
+    <section class="featured" aria-labelledby="featuredTitle">
+      <header class="section-head">
+        <h2 id="featuredTitle">Fresh on the wall</h2>
+        <a class="section-head__link" href="discover.html">See all artwork</a>
+      </header>
+      <div class="grid grid--prints" id="featuredGrid" aria-live="polite" aria-busy="false">
+        <div class="skeleton skeleton--card" data-skeleton hidden></div>
+        <div class="skeleton skeleton--card" data-skeleton hidden></div>
+        <div class="skeleton skeleton--card" data-skeleton hidden></div>
+      </div>
+      <div class="empty-state" data-empty hidden>
+        <h3 data-empty-title>Nothing pinned yet</h3>
+        <p data-empty-body>Be the first to hang something up here.</p>
+      </div>
+      <div class="form-error" id="featuredError" role="alert" hidden></div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaTitle">
+      <h2 id="ctaTitle">Hang your first print.</h2>
+      <p>Sign up, upload a JPG, PNG or WebP, and it’s on the wall.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" id="ctaJoin" href="login.html#signup">Join Creative Space</a>
+        <a class="btn btn--ghost" href="discover.html">Browse the wall</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer__grid">
+      <div class="site-footer__col">
+        <p class="site-footer__brand">Creative Space</p>
+        <p>A studio wall for visual artists.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Explore</h2>
+        <ul>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="saved.html">Saved</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="login.html#signup">Sign up</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__head">Studio</h2>
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="upload.html">Upload</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col site-footer__col--legal">
+        <h2 class="site-footer__head">Legal</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="cookies.html">Cookies</a></li>
+          <li><a href="guidelines.html">Guidelines</a></li>
+          <li><a href="copyright.html">Copyright</a></li>
+          <li><a href="accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">© <span data-year></span> Creative Space. Made by artists, for artists.</p>
+    <p class="site-footer__theme" id="footerTheme" aria-hidden="true"></p>
+  </footer>
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/engage.js" defer></script>
+  <script src="js/viewer.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/pages/landing.js" defer></script>
+</body>
+</html>

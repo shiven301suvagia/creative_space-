@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' http://localhost:5000 https://*.onrender.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="theme-color" content="#F6F5F0">
+  <title>Admin · Reports — Creative Space</title>
+  <meta name="description" content="Review reports.">
+  <meta name="robots" content="noindex">
+  <script src="../js/theme-boot.js"></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-reports" data-admin-page="reports">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="site-nav" id="siteNav" aria-label="Primary" data-nav-state="admin">
+      <div class="site-nav__inner">
+        <a class="site-nav__brand" href="../index.html" aria-label="Creative Space home">
+          <svg class="site-nav__mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="14" cy="14" r="4" fill="currentColor"/>
+          </svg>
+          <span>Creative Space · Admin</span>
+        </a>
+        <button class="site-nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <ul class="site-nav__menu" id="navMenu">
+          <li><a class="site-nav__link" data-nav-link href="../discover.html">Discover</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="../admin/index.html">Admin</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="../admin/admin-users.html">Users</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="../admin/admin-artworks.html">Artwork</a></li>
+          <li class="site-nav__menu--admin"><a class="site-nav__link" data-nav-link href="../admin/admin-reports.html">Reports</a></li>
+          <li class="site-nav__menu--member"><button class="site-nav__link site-nav__link--logout" id="navLogout" type="button" data-nav-link>Logout</button></li>
+        </ul>
+        <div class="site-nav__theme" id="themeToggleWrap">
+          <button class="theme-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+            <svg class="theme-btn__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <g class="theme-btn__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+              <path class="theme-btn__moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="admin" aria-labelledby="adminReportsTitle">
+      <header class="admin__head">
+        <h1 id="adminReportsTitle">Reports</h1>
+        <p>Reports from members, oldest first.</p>
+      </header>
+
+      <form class="admin__toolbar admin-toolbar">
+        <div class="field">
+          <label for="reportsStatus">Status</label>
+          <select id="reportsStatus" name="status">
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </form>
+
+      <table class="admin-table" data-admin-table aria-live="polite" aria-busy="false">
+        <thead>
+          <tr>
+            <th scope="col">Reporter</th>
+            <th scope="col">Target</th>
+            <th scope="col">Reason</th>
+            <th scope="col">Status</th>
+            <th scope="col">Created</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTable">
+          <tr class="skeleton skeleton--line" data-skeleton hidden><td colspan="6"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="empty-state" data-empty hidden>
+        <h2 data-empty-title>No reports</h2>
+        <p data-empty-body>Nothing to review right now.</p>
+      </div>
+
+      <nav class="pager" id="reportsPager" aria-label="Pagination"></nav>
+      <div class="form-error" id="adminError" role="alert" aria-live="assertive" hidden></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer__grid">
+      <div class="site-footer__col"><p class="site-footer__brand">Creative Space · Admin</p><p>Studio administration.</p></div>
+      <div class="site-footer__col"><h2 class="site-footer__head">Admin</h2><ul><li><a href="../admin/admin-users.html">Users</a></li><li><a href="../admin/admin-artworks.html">Artwork</a></li><li><a href="../admin/admin-reports.html">Reports</a></li></ul></div>
+      <div class="site-footer__col"><h2 class="site-footer__head">Studio</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../discover.html">Discover</a></li><li><a href="../dashboard.html">Dashboard</a></li></ul></div>
+      <div class="site-footer__col site-footer__col--legal">
+        <h2 class="site-footer__head">Legal</h2>
+        <ul>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../terms.html">Terms</a></li>
+          <li><a href="../cookies.html">Cookies</a></li>
+          <li><a href="../guidelines.html">Guidelines</a></li>
+          <li><a href="../copyright.html">Copyright</a></li>
+          <li><a href="../accessibility.html">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-footer__legal">© <span data-year></span> Creative Space. Made by artists, for artists.</p>
+    <p class="site-footer__theme" id="footerTheme" aria-hidden="true"></p>
+  </footer>
+
+  <script src="../js/utils.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/ui.js" defer></script>
+  <script src="../js/engage.js" defer></script>
+  <script src="../js/viewer.js" defer></script>
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/motion.js" defer></script>
+  <script src="../js/admin/admin-guard.js" defer></script>
+  <script src="../js/admin/admin-data.js" defer></script>
+  <script src="../js/admin/admin.js" defer></script>
+  <script src="../js/admin/reports.js" defer></script>
+</body>
+</html>
